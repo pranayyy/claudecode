@@ -7,6 +7,8 @@ import FilterBar from './components/FilterBar'
 import TodoList from './components/TodoList'
 import Celebration from './components/Celebration'
 import BigCelebration from './components/BigCelebration'
+import CarScene from './components/CarScene'
+import { useCarPosition } from './hooks/useCarPosition'
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(
@@ -21,6 +23,7 @@ export default function App() {
   const bigCelebTimer = useRef(null)
 
   const { todos, addTodo, toggleTodo, deleteTodo, editTodo, clearCompleted, reorder } = useTodos()
+  const { target, rotation, duration, onCarClick } = useCarPosition()
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
@@ -59,9 +62,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300" onClick={onCarClick}>
       {celebrating && <Celebration key={celebKey} />}
       {bigCelebrating && <BigCelebration onDismiss={() => setBigCelebrating(false)} />}
+      <CarScene target={target} rotation={rotation} duration={duration} darkMode={darkMode} />
       <div className="max-w-lg mx-auto px-4 py-10">
         <Header
           darkMode={darkMode}
